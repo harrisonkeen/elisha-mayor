@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Elisha Mayor</title>
+<meta name="description" content="Elisha Mayor, actor and dancer, Vancouver and Bombay. Kathak, music videos, Cat (Netflix), Allegiance (CBC), Hai Junoon (JioHotstar).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/bg/p3-hero.webp" imagesrcset="assets/bg/p3-hero-800.webp 800w, assets/bg/p3-hero.webp 1440w" imagesizes="(max-width:700px) 80vw, 46vw" fetchpriority="high">
+<!-- Package 3 · Miniature (2026-12-09). The dancer, as a Punjab Hills (Pahari) miniature: flat lapis night (deep ultramarine,
+     never black), gold leaf laid in squares, white-lead pearl dots, vermilion rules, phulkari bands. Style grammar after the
+     lemo-opuscar "gilded illumination" style: gold only flashes when a light in the picture crosses it, and the light comes
+     from inside the picture. Hero wow: a lamp's glow travels across the page on load; the gilding and her name catch it as
+     it passes, and the painting brightens from the lamp's side. The glow is a transformed gradient (no blend modes, nothing
+     blurred animates). Vermilion = clickables only. -->
+<style>
+  :root {
+    --lapis: #16245e; --lapis-deep: #0d1640; --night: #0a1132; --teal: #08202a; --gold: #d8ac52; --gold-hi: #f3d58c; --pearl: #f4eedf;
+    --vellum: #f3ead6; --ink: #1c1a2e; --soft: #5d5a72; --verm: #d8432b; --verm-hi: #ec5a3f; --mala: #1f5b45;
+    --display: 'Rozha One', Georgia, serif; --ui: 'Mukta', system-ui, sans-serif;
+    --gutter: clamp(20px, 5vw, 80px);
+    --leaf: url(assets/bg/gold-tile.webp) 0 0 / 440px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--night); }
+  html.at-end { background: var(--night); }
+  body { margin: 0; background: var(--lapis-deep); color: var(--pearl); font: 400 18px/1.6 var(--ui); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  h2 { font: 400 clamp(46px, 6vw, 92px)/1 var(--display); margin: 0 0 clamp(26px, 4vw, 48px); }
+  .gilt { background: linear-gradient(100deg, transparent 42%, rgba(255, 248, 220, .95) 50%, transparent 58%) 160% 0 / 300% 100% no-repeat, var(--leaf);
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  section { position: relative; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--gutter); }
+  .ground { position: absolute; inset: 0; background: url(assets/bg/lapis-tile.webp) 0 0 / 1200px; opacity: .9; pointer-events: none; }
+  :focus-visible { outline: 2px solid var(--verm-hi); outline-offset: 3px; }
+
+  /* gold-leaf frame with a pearl-dot band and a vermilion rule: the miniature's border */
+  .frame { position: relative; padding: clamp(10px, 1.2vw, 16px); background: var(--leaf); box-shadow: 0 30px 70px rgba(4, 8, 30, .55); }
+  .frame::before { content: ''; position: absolute; inset: 4px; pointer-events: none;
+    background: radial-gradient(circle, var(--pearl) 1.8px, transparent 2.4px) 0 0 / 10px 10px repeat-x,
+                radial-gradient(circle, var(--pearl) 1.8px, transparent 2.4px) 0 100% / 10px 10px repeat-x,
+                radial-gradient(circle, var(--pearl) 1.8px, transparent 2.4px) 0 0 / 10px 10px repeat-y,
+                radial-gradient(circle, var(--pearl) 1.8px, transparent 2.4px) 100% 0 / 10px 10px repeat-y; }
+  .frame > .in { position: relative; outline: 2px solid var(--verm); outline-offset: 0; overflow: hidden; background: var(--teal); }
+  .band { height: clamp(46px, 5vw, 64px); background: url(assets/bg/phulkari.webp) 0 50% / auto 260% repeat-x; position: relative; z-index: 2;
+    border-top: 4px solid var(--gold); border-bottom: 4px solid var(--gold); }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; height: var(--screen, 100svh); min-height: 620px; max-height: 1100px; overflow: hidden; background: var(--lapis-deep); }
+  .hero .ground { background-size: 1400px; }
+  .lamp { position: absolute; z-index: 1; top: 50%; left: 0; --ls: max(80vw, calc(var(--screen, 100svh) * .8)); width: var(--ls); height: var(--ls); margin: calc(var(--ls) / -2) 0 0 calc(var(--ls) / -2); border-radius: 50%; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(255, 200, 115, .55), rgba(255, 170, 80, .22) 45%, rgba(255, 160, 70, 0)); transform: translate3d(58vw, 0, 0); }
+  .js .lamp { animation: lamp 3.2s cubic-bezier(.45, .05, .25, 1) .3s both; }
+  @keyframes lamp { from { transform: translate3d(-30vw, calc(var(--screen, 100svh) * .06), 0); opacity: .4; } 60% { opacity: 1; } to { transform: translate3d(58vw, 0, 0); } }
+  .js .hero .gilt, .js .hero .frame { animation: glint 3.2s cubic-bezier(.45, .05, .25, 1) .3s both; }
+  .js .hero .frame { background: linear-gradient(100deg, transparent 42%, rgba(255, 248, 220, .7) 50%, transparent 58%) 160% 0 / 300% 100% no-repeat, var(--leaf); }
+  @keyframes glint { from { background-position: 160% 0, 0 0; } to { background-position: -60% 0, 0 0; } }
+  .top { position: absolute; z-index: 5; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center;
+    padding: calc(20px + env(safe-area-inset-top)) var(--gutter) 0; font: 500 15px/1 var(--ui); }
+  .top .mono { font: 400 28px/1 var(--display); text-decoration: none; display: inline-block; padding: 10px 12px 10px 0; }
+  .top nav { display: flex; gap: clamp(16px, 2.4vw, 34px); }
+  .top nav a { text-decoration: none; color: rgba(244, 238, 223, .82); padding: 14px 0; } .top nav a:hover { color: var(--gold-hi); }
+  .stage { position: relative; z-index: 2; height: 100%; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: clamp(30px, 5vw, 80px);
+    padding: 80px var(--gutter) 50px; max-width: 1400px; margin: 0 auto; }
+  .who h1 { margin: 0; font: 400 clamp(82px, 10.6vw, 176px)/.95 var(--display); }
+  .who h1 span { display: block; padding: .08em 0; }
+  .who .rule { display: flex; align-items: center; gap: 10px; margin: 18px 0 16px; }
+  .who .rule i { width: 7px; height: 7px; border-radius: 50%; background: var(--pearl); }
+  .who .rule b { width: clamp(70px, 9vw, 130px); height: 2px; background: var(--gold); }
+  .who .place { font: 500 15px/1 var(--ui); letter-spacing: .28em; text-transform: uppercase; color: rgba(244, 238, 223, .85); margin: 0 0 30px; }
+  .acts { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .go-dance { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font: 400 24px/1 var(--display); color: var(--pearl); padding: 8px 0;
+    border-bottom: 2px solid var(--verm); }
+  .go-dance i { width: 38px; height: 38px; border-radius: 50%; background: var(--verm); display: grid; place-items: center; box-shadow: 0 0 0 3px rgba(216, 172, 82, .55); }
+  .go-dance i svg { width: 10px; margin-left: 2px; color: #fff; }
+  .go-dance:hover i { background: var(--verm-hi); }
+  .ico { display: inline-flex; align-items: center; justify-content: center; height: 46px; min-width: 46px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid rgba(216, 172, 82, .6); text-decoration: none; font: 600 14px/1 var(--ui); color: var(--pearl); }
+  .ico:hover { background: rgba(216, 172, 82, .16); }
+  .ico svg { width: 18px; height: 18px; }
+  .h-mini { width: min(44vw, calc(var(--screen, 100svh) * .7), 640px); }
+  .h-mini .in { aspect-ratio: 1440 / 1498; border-radius: 48% 48% 0 0 / 30% 30% 0 0; }
+  .h-mini img { width: 100%; height: 100%; object-fit: cover; }
+  .h-mini .dim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(4, 10, 30, .55), rgba(4, 10, 30, 0) 60%); opacity: 0; pointer-events: none; }
+  .js .h-mini .dim { animation: dim 3.2s ease .3s both; }
+  @keyframes dim { from { opacity: 1; } 55% { opacity: 1; } to { opacity: 0; } }
+  .hero-band { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; }
+
+  /* ---------- nritya ---------- */
+  .nritya { padding: clamp(80px, 10vw, 130px) 0; background: var(--night); overflow: hidden; }
+  .nritya .ground { opacity: .55; }
+  .nritya .head { text-align: center; position: relative; }
+  .nritya .head p { margin: -14px auto 44px; max-width: 46ch; color: rgba(244, 238, 223, .78); }
+  .room { position: relative; display: grid; justify-items: center; gap: 34px; --stage: min(calc(var(--screen, 100svh) * .7), 660px); }
+  .room .frame { width: calc(min(100%, calc(var(--stage) * .5625)) + 2 * clamp(10px, 1.2vw, 16px)); max-width: 100%; }
+  .screen-frame { --ratio: 9 / 16; --r: .5625; position: relative; aspect-ratio: var(--ratio); width: 100%; background: #000; border-radius: 46% 46% 0 0 / 22% 22% 0 0; overflow: hidden; }
+  .screen-frame video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
+  .screen-go { position: absolute; inset: 0; margin: auto; width: 82px; height: 82px; border-radius: 50%; border: 0; background: var(--verm); color: #fff; cursor: pointer;
+    display: grid; place-items: center; box-shadow: 0 0 0 4px rgba(216, 172, 82, .7), 0 12px 40px rgba(0, 0, 0, .45); transition: transform .2s, opacity .3s; }
+  .screen-go svg { width: 22px; margin-left: 4px; }
+  .screen-go:hover { transform: scale(1.06); }
+  .playing .screen-go { opacity: 0; pointer-events: none; }
+  .rc { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 10px; padding: 14px; background: linear-gradient(transparent, rgba(0, 0, 0, .8)); opacity: 0; transition: opacity .3s; }
+  .screen-frame:hover .rc, .playing .rc, .rc:focus-within { opacity: 1; }
+  .rc button { background: none; border: 0; color: #fff; cursor: pointer; font: 600 12px var(--ui); padding: 6px; }
+  .rc-play svg { width: 12px; }
+  .rc-bar { flex: 1; height: 3px; background: rgba(255, 255, 255, .25); cursor: pointer; }
+  .rc-bar i { display: block; height: 100%; width: 0; background: var(--gold-hi); }
+  .rc-time { font: 500 12px var(--ui); color: rgba(255, 255, 255, .8); white-space: nowrap; }
+  .tabs { display: flex; justify-content: center; gap: clamp(10px, 1.6vw, 22px); flex-wrap: wrap; }
+  .tab { display: grid; justify-items: center; gap: 10px; width: 128px; padding: 0; border: 0; background: none; color: var(--pearl); cursor: pointer; font: 500 15px/1.25 var(--ui); text-align: center; }
+  .tab .th { width: 96px; aspect-ratio: 3 / 4; padding: 4px; background: var(--leaf); border-radius: 48px 48px 4px 4px; transition: transform .25s; }
+  .tab img { width: 100%; height: 100%; object-fit: cover; border-radius: 44px 44px 2px 2px; filter: saturate(.75) brightness(.75); transition: filter .25s; }
+  .tab small { display: block; font-size: 13px; color: rgba(244, 238, 223, .65); }
+  .tab:hover .th { transform: translateY(-3px); } .tab:hover img { filter: none; }
+  .tab.on .th { box-shadow: 0 0 0 3px var(--verm); } .tab.on img { filter: none; }
+  .tab.on b { color: var(--gold-hi); }
+  .tab b { font-weight: 600; }
+
+  /* ---------- on screen (vellum) ---------- */
+  .screen { background: var(--vellum); color: var(--ink); padding: clamp(80px, 10vw, 130px) 0; }
+  .screen h2 { color: var(--ink); }
+  .works { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: clamp(22px, 3.6vw, 56px); align-items: center; }
+  .work { margin: 0; }
+  .work .frame { box-shadow: 0 24px 50px rgba(40, 30, 20, .2); }
+  .work .in img { width: 100%; height: 100%; object-fit: cover; }
+  .work figcaption { padding: 18px 2px 0; text-align: center; }
+  .work b { display: block; font: 400 30px/1.05 var(--display); }
+  .work span { display: block; color: var(--soft); margin-top: 4px; }
+  .work small { display: inline-block; margin-top: 6px; font: 600 12px/1 var(--ui); letter-spacing: .16em; text-transform: uppercase; color: var(--mala); }
+  .quote { margin: 0 0 26px; text-align: center; }
+  .quote p { margin: 0; font: 400 clamp(26px, 2.6vw, 38px)/1.2 var(--display); color: var(--verm); }
+  .quote p::before, .quote p::after { content: '\2022'; display: block; color: var(--gold); font-size: 22px; line-height: 1; }
+  .quote p::before { margin-bottom: 14px; } .quote p::after { margin-top: 14px; }
+  .quote cite { display: block; margin-top: 10px; font: 500 14px/1.3 var(--ui); font-style: normal; color: var(--soft); }
+
+  /* ---------- folding screens ---------- */
+  .screens { padding: clamp(80px, 10vw, 130px) 0; background: #0f3a2c; overflow: hidden; }
+  .screens .ground { background: radial-gradient(ellipse at 50% 0%, rgba(47, 122, 91, .5), transparent 70%); opacity: 1; }
+  .screens .wrap { position: relative; }
+  .screens .hint { margin: -18px 0 36px; color: rgba(244, 238, 223, .75); }
+  .fold { display: flex; gap: 10px; height: clamp(380px, 38vw, 560px); margin-bottom: 18px; }
+  .fold figure { position: relative; flex: 1 1 0; margin: 0; min-width: 0; padding: 6px; background: var(--leaf); transition: flex-grow .6s cubic-bezier(.3, .7, .2, 1); }
+  .fold figure::after { content: ''; position: absolute; inset: 6px; pointer-events: none; outline: 2px solid var(--verm); outline-offset: -2px; }
+  .fold img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; filter: brightness(.78) saturate(.9); transition: filter .5s; }
+  .fold figure:hover, .fold figure:focus-within { flex-grow: 3.4; }
+  .fold figure:hover img, .fold figure:focus-within img { filter: none; }
+  .fold figure.p-face img { object-position: 50% 25%; }
+
+  /* ---------- credits on a vellum leaf ---------- */
+  .credits { padding: clamp(80px, 10vw, 130px) 0; background: radial-gradient(ellipse at 50% 30%, #7a2418, #3f0f0b 75%); }
+  .credits .ground { display: none; }
+  .leaf { position: relative; background: var(--vellum); color: var(--ink); padding: clamp(36px, 5vw, 70px); }
+  .leaf::before { content: ''; position: absolute; inset: 12px; pointer-events: none; border: 2px solid var(--gold);
+    box-shadow: inset 0 0 0 4px var(--vellum), inset 0 0 0 5px rgba(216, 67, 43, .6); }
+  .leaf h2 { color: var(--ink); text-align: center; }
+  .leaf .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(36px, 5vw, 80px); position: relative; }
+  .leaf h3 { font: 600 13px/1 var(--ui); letter-spacing: .22em; text-transform: uppercase; color: var(--mala); margin: 0 0 6px; }
+  .leaf h3 + ul { margin-bottom: 30px; }
+  .leaf ul { list-style: none; margin: 0; padding: 0; }
+  .leaf li { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; padding: 12px 0; border-top: 1px solid rgba(28, 26, 46, .12); }
+  .leaf li b { font: 400 21px/1.25 var(--display); }
+  .leaf li span { font: 600 14px/1.6 var(--ui); color: var(--soft); }
+  .leaf li i { grid-column: 1 / -1; font-style: normal; color: var(--soft); font-size: 16px; }
+
+  /* ---------- bookings (one screen) ---------- */
+  .bookings { height: var(--screen, 100svh); min-height: 580px; display: grid; grid-template-rows: 1fr auto; overflow: hidden; background: var(--night); }
+  .bookings .ground { opacity: .6; }
+  .bk-in { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: clamp(30px, 6vw, 100px); padding: 50px var(--gutter);
+    max-width: 1280px; width: 100%; margin: 0 auto; min-height: 0; }
+  .bk h2 { margin-bottom: 20px; }
+  .bk p { margin: 0 0 30px; color: rgba(244, 238, 223, .8); max-width: 34ch; }
+  .bk .links { display: grid; gap: 14px; max-width: 420px; }
+  .bk .links a { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px; text-decoration: none;
+    font: 600 16px/1.2 var(--ui); border: 1px solid rgba(216, 172, 82, .5); transition: background .2s; }
+  .bk .links a small { display: block; font: 400 14px/1.3 var(--ui); color: rgba(244, 238, 223, .7); margin-top: 2px; }
+  .bk .links a.main { background: var(--verm); border-color: var(--verm); color: #fff; box-shadow: 0 0 0 3px rgba(216, 172, 82, .45); }
+  .bk .links a.main small { color: rgba(255, 255, 255, .85); }
+  .bk .links a:hover { background: rgba(216, 172, 82, .14); } .bk .links a.main:hover { background: var(--verm-hi); }
+  .bk .links a::after { content: '\2197'; font-size: 18px; }
+  .bk-mini { width: min(34vw, calc(var(--screen, 100svh) * .5), 460px); }
+  .bk-mini .in { aspect-ratio: 4 / 5; border-radius: 48% 48% 0 0 / 30% 30% 0 0; }
+  .bk-mini img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+  .foot { position: relative; z-index: 2; }
+  .colophon { margin: 0; padding: 14px var(--gutter) calc(14px + env(safe-area-inset-bottom)); font: 500 13px/1.5 var(--ui); color: rgba(244, 238, 223, .7); background: var(--night); }
+  .built-by { font-size: 12px; opacity: .85; margin-left: 10px; padding-left: 10px; border-left: 1px solid rgba(244, 238, 223, .3); }
+
+  .lightbox { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; }
+  .lightbox::backdrop { background: rgba(8, 12, 36, .95); }
+  .lightbox img { position: absolute; inset: 0; margin: auto; max-width: 92vw; max-height: 90vh; width: auto; height: auto; outline: 6px solid var(--gold); }
+  .lightbox button { position: absolute; background: none; border: 0; color: var(--pearl); font-size: 46px; cursor: pointer; padding: 10px 18px; }
+  .lb-prev { left: 10px; top: 50%; transform: translateY(-50%); } .lb-next { right: 10px; top: 50%; transform: translateY(-50%); } .lb-close { right: 10px; top: 10px; }
+
+  @media (max-width: 980px) {
+    .works { grid-template-columns: 1fr 1fr; }
+    .works .w-mid { grid-column: 1 / -1; order: -1; width: min(100%, 460px); justify-self: center; }
+    .leaf .grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 700px) {
+    .top nav { display: none; }
+    .hero { min-height: 600px; }
+    .stage { grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: center; justify-items: center; text-align: center; padding: 70px var(--gutter) 70px; gap: 22px; }
+    .h-mini { width: min(72vw, calc(var(--screen, 100svh) * .4)); order: -1; }
+    .who h1 { font-size: clamp(58px, 17vw, 92px); }
+    .who h1 span { display: inline; } .who h1 span + span::before { content: ' '; }
+    .who .rule { justify-content: center; margin: 10px 0 10px; }
+    .who .place { margin-bottom: 16px; font-size: 13px; }
+    .acts { justify-content: center; flex-wrap: nowrap; gap: 10px; }
+    .go-dance { font-size: 19px; gap: 9px; white-space: nowrap; } .go-dance i { width: 32px; height: 32px; }
+    .acts .ico { height: 44px; min-width: 44px; padding: 0 11px; }
+    .lamp { transform: translate3d(50vw, calc(var(--screen, 100svh) * -.1), 0); }
+    @keyframes lamp { from { transform: translate3d(-40vw, calc(var(--screen, 100svh) * -.06), 0); opacity: .4; } 60% { opacity: 1; } to { transform: translate3d(50vw, calc(var(--screen, 100svh) * -.1), 0); } }
+    .tab { width: 92px; } .tab .th { width: 76px; }
+    .works { grid-template-columns: 1fr; } .works .w-mid { order: 0; }
+    .screens [data-gallery] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .fold { display: contents; }
+    .fold figure { aspect-ratio: 3 / 5; padding: 4px; } .fold figure::after { inset: 4px; }
+    .fold img { filter: none; }
+    .screens .hint { display: none; }
+    .bk-in { grid-template-columns: 1fr; align-content: center; justify-items: start; padding: 22px var(--gutter) 14px; gap: 14px; }
+    .bk-mini { order: -1; width: min(40vw, calc(var(--screen, 100svh) * .2)); justify-self: center; padding: 7px; }
+    .bk h2 { font-size: 40px; margin-bottom: 8px; }
+    .bk p { margin-bottom: 16px; font-size: 16px; }
+    .bk .links { gap: 10px; }
+    .bk .links a { padding: 11px 16px; }
+    .band { height: 40px; }
+    .built-by { display: block; margin: 2px 0 0; padding: 0; border: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .lamp, .js .hero .gilt, .js .hero .frame, .js .h-mini .dim { animation: none; }
+    .fold figure { transition: none; }
+  }
+</style>
+<script>
+  document.documentElement.classList.add('js');
+  (() => { if (!matchMedia('(pointer: coarse)').matches) return;
+    const r = document.documentElement; let w = 0;
+    const pin = () => { if (innerWidth === w) return; w = innerWidth; r.style.setProperty('--screen', innerHeight + 'px'); };
+    pin(); addEventListener('resize', pin); })();
+</script>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="ground" aria-hidden="true"></div>
+  <div class="lamp" aria-hidden="true"></div>
+  <div class="top">
+    <a class="mono gilt" href="#top" aria-label="Elisha Mayor, top">EM</a>
+    <nav aria-label="Sections"><a href="#nritya">Dance</a><a href="#screen">On screen</a><a href="#portraits">Portraits</a><a href="#credits">Credits</a><a href="#bookings">Bookings</a></nav>
+  </div>
+  <div class="stage">
+    <div class="who">
+      <h1 class="gilt"><span>Elisha</span><span>Mayor</span></h1>
+      <div class="rule" aria-hidden="true"><i></i><b></b><i></i></div>
+      <p class="place">Vancouver · Bombay</p>
+      <div class="acts">
+        <a class="go-dance" href="#nritya"><i><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" fill="currentColor"/></svg></i>Watch her dance</a>
+        <a class="ico" href="https://www.imdb.com/name/nm11396561/" rel="noopener" target="_blank" aria-label="Elisha Mayor on IMDb">IMDb</a>
+        <a class="ico" href="https://www.instagram.com/elishamayorofficial/" rel="noopener" target="_blank" aria-label="Elisha Mayor on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+    </div>
+    <div class="frame h-mini">
+      <div class="in">
+        <img src="assets/bg/p3-hero.webp" srcset="assets/bg/p3-hero-800.webp 800w, assets/bg/p3-hero.webp 1440w" sizes="(max-width:700px) 80vw, 46vw" alt="Elisha Mayor dancing, a cream skirt and veil in motion" fetchpriority="high">
+        <div class="dim" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+  <div class="band hero-band" aria-hidden="true"></div>
+</header>
+
+<section class="nritya" id="nritya">
+  <div class="ground" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="head">
+      <h2 class="gilt">Nritya</h2>
+    </div>
+    <div class="room" data-screen>
+      <div class="frame">
+        <div class="in screen-frame">
+          <video src="assets/video/r035.mp4" poster="assets/video/r035.webp" preload="metadata" playsinline></video>
+          <button class="screen-go" aria-label="Play"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z" fill="currentColor"/></svg></button>
+        </div>
+      </div>
+      <div class="tabs">
+        <button class="tab on" aria-pressed="true" data-src="assets/video/r035.mp4" data-poster="assets/video/r035.webp" data-ratio="9/16" data-title="Kathak in a saree"><span class="th"><img src="assets/video/r035-400.webp" alt="" loading="lazy"></span><span><b>Kathak</b><small>in a saree</small></span></button>
+        <button class="tab" aria-pressed="false" data-src="assets/video/r023.mp4" data-poster="assets/video/r023.webp" data-ratio="9/16" data-title="Kathak in white"><span class="th"><img src="assets/video/r023-400.webp" alt="" loading="lazy"></span><span><b>Kathak</b><small>in white</small></span></button>
+        <button class="tab" aria-pressed="false" data-src="assets/video/r257.mp4" data-poster="assets/video/r257.webp" data-ratio="9/16" data-title="At the fort"><span class="th"><img src="assets/video/r257-400.webp" alt="" loading="lazy"></span><span><b>At the fort</b><small>in green</small></span></button>
+        <button class="tab" aria-pressed="false" data-src="assets/video/r027.mp4" data-poster="assets/video/r027.webp" data-ratio="9/16" data-title="Baalma"><span class="th"><img src="assets/video/r027-400.webp" alt="" loading="lazy"></span><span><b>Baalma</b><small>music video</small></span></button>
+        <button class="tab" aria-pressed="false" data-src="assets/video/r031.mp4" data-poster="assets/video/r031.webp" data-ratio="9/16" data-title="The Ultimate Call Out"><span class="th"><img src="assets/video/r031-400.webp" alt="" loading="lazy"></span><span><b>Call Out</b><small>dance series</small></span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"></div>
+
+<section class="screen" id="screen">
+  <div class="wrap">
+    <h2>On screen</h2>
+    <div class="works">
+      <figure class="work">
+        <div class="frame"><div class="in" style="aspect-ratio: 1 / 1"><img src="assets/posters/cat-800.webp" srcset="assets/posters/cat-400.webp 400w, assets/posters/cat-800.webp 800w, assets/posters/cat.webp 1440w" sizes="(max-width:700px) 90vw, 28vw" alt="Cat poster" loading="lazy"></div></div>
+        <figcaption><b>Cat</b><span>as Sehar Batra · 8 episodes</span><small>Netflix · 2022</small></figcaption>
+      </figure>
+      <figure class="work w-mid">
+        <blockquote class="quote"><p>“So that the kids of Punjab get to leave Punjab.”</p><cite>Allegiance · CBC</cite></blockquote>
+        <div class="frame"><div class="in" style="aspect-ratio: 700 / 1000"><img src="assets/posters/allegiance.webp" srcset="assets/posters/allegiance-400.webp 400w, assets/posters/allegiance.webp 700w" sizes="(max-width:700px) 90vw, 34vw" alt="Allegiance poster" loading="lazy"></div></div>
+        <figcaption><b>Allegiance</b><span>as Naina</span><small>CBC Gem · 2025</small></figcaption>
+      </figure>
+      <figure class="work">
+        <div class="frame"><div class="in" style="aspect-ratio: 4 / 5"><img src="assets/photos/083-800.webp" srcset="assets/photos/083-400.webp 400w, assets/photos/083-800.webp 800w, assets/photos/083.webp 1080w" sizes="(max-width:700px) 90vw, 28vw" alt="Hai Junoon character poster: Elisha Mayor as Munmun" loading="lazy"></div></div>
+        <figcaption><b>Hai Junoon!</b><span>as Munmun</span><small>JioHotstar · 2025</small></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="screens" id="portraits">
+  <div class="ground" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 class="gilt">Portraits</h2>
+    <div data-gallery>
+      <div class="fold">
+        <figure><img src="assets/photos/007-800.webp" srcset="assets/photos/007-400.webp 400w, assets/photos/007-800.webp 800w, assets/photos/007.webp 1440w" sizes="(max-width:700px) 34vw, 40vw" alt="Elisha Mayor in a black lehenga before a red curtain" loading="lazy"></figure>
+        <figure><img src="assets/photos/032-800.webp" srcset="assets/photos/032-400.webp 400w, assets/photos/032-800.webp 800w, assets/photos/032.webp 1440w" sizes="(max-width:700px) 34vw, 40vw" alt="Elisha Mayor dancing in a blue gown" loading="lazy"></figure>
+        <figure><img src="assets/photos/035-800.webp" srcset="assets/photos/035-400.webp 400w, assets/photos/035-800.webp 800w, assets/photos/035.webp 1215w" sizes="(max-width:700px) 34vw, 40vw" alt="Elisha Mayor in a Kathak pose, mustard saree" loading="lazy"></figure>
+        <figure><img src="assets/photos/080-800.webp" srcset="assets/photos/080-400.webp 400w, assets/photos/080-800.webp 800w, assets/photos/080.webp 1440w" sizes="(max-width:700px) 34vw, 40vw" alt="Elisha Mayor in a silver lehenga in a carved doorway" loading="lazy"></figure>
+      </div>
+      <div class="fold">
+        <figure><img src="assets/photos/115-800.webp" srcset="assets/photos/115-400.webp 400w, assets/photos/115-800.webp 800w, assets/photos/115.webp 1440w" sizes="(max-width:700px) 34vw, 40vw" alt="Elisha Mayor in a yellow lehenga" loading="lazy"></figure>
+        <figure><img src="assets/photos/173-800.webp" srcset="assets/photos/173-400.webp 400w, assets/photos/173-800.webp 800w, assets/photos/173.webp 1066w" sizes="(max-width:700px) 34vw, 40vw" alt="Elisha Mayor dancing on stage with a purple dupatta" loading="lazy"></figure>
+        <figure><img src="assets/photos/241-800.webp" srcset="assets/photos/241-400.webp 400w, assets/photos/241-800.webp 800w, assets/photos/241.webp 1440w" sizes="(max-width:700px) 34vw, 40vw" alt="Elisha Mayor in a white saree on a city street" loading="lazy"></figure>
+        <figure class="p-face"><img src="assets/photos/177-800.webp" srcset="assets/photos/177-400.webp 400w, assets/photos/177-800.webp 800w, assets/photos/177.webp 1170w" sizes="(max-width:700px) 34vw, 40vw" alt="Elisha Mayor in a red blouse and kundan jewellery" loading="lazy"></figure>
+        <figure class="p-face"><img src="assets/photos/018-800.webp" srcset="assets/photos/018-400.webp 400w, assets/photos/018-800.webp 800w, assets/photos/018.webp 1179w" sizes="(max-width:700px) 34vw, 40vw" alt="Elisha Mayor in a pink dupatta" loading="lazy"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"></div>
+
+<section class="credits" id="credits">
+  <div class="ground" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="leaf">
+      <h2>Credits</h2>
+      <div class="grid">
+        <div>
+          <h3>Television</h3>
+          <ul>
+            <li><b>Hai Junoon! Dream. Dare. Dominate.</b><span>2025</span><i>Munmun · JioHotstar</i></li>
+            <li><b>Allegiance</b><span>2025</span><i>Naina · CBC</i></li>
+            <li><b>Dil Dosti Dilemma</b><span>2024</span><i>Tania · Prime Video</i></li>
+            <li><b>Kaala</b><span>2023</span><i>Aaloka Bagchi · Disney+ Hotstar</i></li>
+            <li><b>Cat</b><span>2022</span><i>Sehar Batra · Netflix</i></li>
+            <li><b>Mukhbir: The Story of a Spy</b><span>2022</span><i>Jahanara Begum · ZEE5</i></li>
+            <li><b>Sumer Singh Case Files: Girlfriends</b><span>2021</span><i>Voot Select</i></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Film</h3>
+          <ul>
+            <li><b>Production Manager</b><span>2024</span><i>TV movie</i></li>
+            <li><b>Written &amp; Directed By</b><span>2020</span><i>Aisha · short · Disney+ Hotstar</i></li>
+            <li><b>The Body</b><span>2019</span><i>Shaina · feature</i></li>
+          </ul>
+          <h3>Dance &amp; music videos</h3>
+          <ul>
+            <li><b>The Ultimate Call Out</b><span>2026</span><i>Vertical dance series · Rocket Reels</i></li>
+            <li><b>Baalma</b><span>2026</span><i>Music video · Surman-Scape</i></li>
+            <li><b>Barkha</b><span>2023</span><i>Music video · Oriyon Music</i></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bookings" id="bookings">
+  <div class="ground" aria-hidden="true"></div>
+  <div class="bk-in">
+    <div class="bk">
+      <h2 class="gilt">Casting &amp; bookings</h2>
+      <p>Working between Vancouver and Bombay, in English, Hindi and Punjabi.</p>
+      <div class="links">
+        <a class="main" href="https://www.imdb.com/name/nm11396561/" rel="noopener" target="_blank"><span>Representation<small>Agent &amp; contact via IMDbPro</small></span></a>
+        <a href="https://www.instagram.com/elishamayorofficial/" rel="noopener" target="_blank"><span>Instagram<small>@elishamayorofficial</small></span></a>
+      </div>
+    </div>
+    <div class="frame bk-mini" aria-hidden="true"><div class="in"><img src="assets/photos/110-800.webp" srcset="assets/photos/110-800.webp 800w, assets/photos/110.webp 1440w" sizes="(max-width:700px) 44vw, 34vw" alt="" loading="lazy"></div></div>
+  </div>
+  <div class="foot">
+    <div class="band" aria-hidden="true"></div>
+    <p class="colophon">&copy; 2026 Elisha Mayor <span class="built-by">Built by Harrison Keen, <a href="https://harrisonkeen.tech/websites/" rel="noopener">harrisonkeen.tech</a></span></p>
+  </div>
+</section>
+
+<script src="assets/elisha.js"></script>
+<script src="assets/picker.js" defer></script>
+</body>
+</html>
